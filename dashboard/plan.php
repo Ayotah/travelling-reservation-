@@ -9,15 +9,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
   <!-- Material Icons -->
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <!-- Custom CSS -->
   <link rel="stylesheet" href="css/styles.css">
 
-  <!-- Embedded Styles -->
   <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #f4f7f6;
+    }
+
     .main-container {
       padding: 30px;
       flex-grow: 1;
-      background: #f4f7f6;
     }
 
     .container1 {
@@ -41,12 +46,12 @@
 
     .plan-card {
       background: white;
-      padding: 25px;
+      padding: 20px;
       border-radius: 10px;
       width: 100%;
       max-width: 300px;
       box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
-      transition: 0.3s ease;
+      transition: all 0.3s ease;
     }
 
     .plan-card:hover {
@@ -54,8 +59,11 @@
       box-shadow: 0 0 20px rgba(0, 123, 255, 0.2);
     }
 
-    .icon {
-      font-size: 48px;
+    .plan-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
       margin-bottom: 15px;
     }
 
@@ -98,7 +106,6 @@
       display: none;
     }
 
-    /* Responsive Styling */
     @media (max-width: 768px) {
       .plan-card {
         max-width: 100%;
@@ -122,9 +129,9 @@
     }
   </style>
 </head>
+
 <body>
   <div class="grid-container">
-
     <!-- Header -->
     <header class="header">
       <div class="menu-icon" onclick="openSidebar()">
@@ -163,11 +170,6 @@
             <span class="material-icons-outlined">category</span> Plan
           </a>
         </li>
-        <!-- <li class="sidebar-list-item">
-          <a href="contact.php" target="_blank">
-            <span class="material-icons-outlined">groups</span> Contact
-          </a>
-        </li> -->
         <li class="sidebar-list-item">
           <a href="setting.php" target="_blank">
             <span class="material-icons-outlined">settings</span> Settings
@@ -181,40 +183,40 @@
       <div class="container1">
         <h1>Choose Your Travel Plan</h1>
         <div class="plans">
-          <!-- Plan 1 -->
+          <!-- Plan 1: Beach -->
           <div class="plan-card">
-            <div class="icon">🏖️</div>
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Beach Escape">
             <h2>Beach Escape</h2>
             <p>Relax on golden sands in the Maldives with ocean breeze and sunshine.</p>
             <button onclick="selectPlan('Beach Escape')">Choose Plan</button>
           </div>
 
-          <!-- Plan 2 -->
+          <!-- Plan 2: Mountain -->
           <div class="plan-card">
-            <div class="icon">⛰️</div>
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80" alt="Mountain Adventure">
             <h2>Mountain Adventure</h2>
             <p>Hike the majestic Alps and enjoy crisp air and scenic trails.</p>
             <button onclick="selectPlan('Mountain Adventure')">Choose Plan</button>
           </div>
 
-          <!-- Plan 3 -->
+          <!-- Plan 3: City -->
           <div class="plan-card">
-            <div class="icon">🌆</div>
+            <img src="https://images.unsplash.com/photo-1508051123996-69f8caf4891d?auto=format&fit=crop&w=800&q=80" alt="City Lights">
             <h2>City Lights</h2>
             <p>Experience the vibrant life and culture of New York City.</p>
             <button onclick="selectPlan('City Lights')">Choose Plan</button>
           </div>
 
-
-        <div class="plan-card">
-    <div class="icon">🏜️</div>
-    <h2>Desert Safari</h2>
-    <p>Embark on a thrilling desert ride and experience the magic of Arabian nights.</p>
-    <button onclick="selectPlan('Desert Safari')">Choose Plan</button>
-  </div>
-</div>
+          <!-- Plan 4: Desert -->
+          <div class="plan-card">
+            <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=800&q=80" alt="Desert Safari">
+            <h2>Desert Safari</h2>
+            <p>Embark on a thrilling desert ride and experience the magic of Arabian nights.</p>
+            <button onclick="selectPlan('Desert Safari')">Choose Plan</button>
+          </div>
         </div>
 
+        <!-- Confirmation -->
         <div id="confirmation" class="confirmation hidden">
           <span id="message"></span>
         </div>
@@ -222,18 +224,23 @@
     </main>
   </div>
 
-  <!-- JavaScript -->
+  <!-- Scripts -->
   <script>
     function selectPlan(planName) {
       const message = document.getElementById("message");
       const confirmation = document.getElementById("confirmation");
-
       message.textContent = `✅ You have successfully selected the "${planName}" plan!`;
       confirmation.classList.remove("hidden");
     }
-  </script>
 
-  <!-- External JS -->
+    function openSidebar() {
+      document.getElementById("sidebar").style.display = "block";
+    }
+
+    function closeSidebar() {
+      document.getElementById("sidebar").style.display = "none";
+    }
+  </script>
   <script src="js/scripts.js"></script>
 </body>
 </html>
